@@ -1,0 +1,81 @@
+Assignment 3
+
+September 1, 2026
+Total: 15 marks + 15 marks 
+Time: 2.5 hours
+
+Correct, simple, neat, well-documented code will be awarded full marks. 
+You must use system calls introduced during lectures/labs only.
+Penalty of -5 if you are found talking to your neighboring group/take help of TAs.
+
+Question 1
+----------
+
+Implement RR in the following way. 
+
+Read the input from a file that contains information of jobs. You may use the example given in getline.c for this. The file name is passed as command-line argument. The time quantum of RR is passed as the second command-line argument. The file content will be similar to the file "jobs.txt", i.e. every line contains the name of the job, followed by the arrival and burst times of each process (job). The lines are sorted in the order of the arrival times. You may use the strtok() function to parse a line.
+
+First, open the file, read the file content in the parent process and close the file.
+
+The parent computes the schedule based on the input. The parent must fork a child process corresponding to every job. 
+The child process (corresponding to job A) prints "A running" and then sleeps for its burst time (to emulate the running process), then it prints "A waiting", and then sleeps again for its wait time (to emulate the waiting process), and then again prints "A running", .... and so on till the end of its runtime. The CPU (parent process in this case) schedules only one process at any given point of time for the min(specified time quantum, remaining runtime). Once the job's runtime is over, the child may exit.
+
+If there are n processes, there will be n child processes forked eventually by the parent. 
+If there is no job to schedule, the parent process sleeps (to emulate idle CPU). 
+
+You have to print the lines as shown below. Child running the process i should print "Process i running" before going to sleep.
+Parent prints the line "CPU idle for X" (whenever the CPU is idle, i.e. new job is not there).
+
+Ensure appropriate error handling in your code.
+Note: Some examples are shown below. The first few lines are for sanity checks. Note, you must always use "\n" at the end of your print statements.
+
+Example 1: Below is one output sequence of ./a.out jobs.txt 5
+// Your output order may be slightly different, cannot be drastically different.
+
+Total number of processes: 4
+Process A Arrival Time: 1 Burst Time: 5
+Process B Arrival Time: 1 Burst Time: 20
+Process C Arrival Time: 1 Burst Time: 5
+Process D Arrival Time: 1 Burst Time: 10
+
+B waiting
+C waiting
+D waiting
+A running 
+B running 
+B waiting
+C running 
+C waiting
+D running 
+D waiting
+B running 
+B waiting
+D running 
+B running
+
+At the end of the schedule: 
+1. The parent process must print the schedule: A B C D B D B (in the above example).
+2. The parent process prints the average turnaround times and average wait times.
+
+
+Question 2
+----------
+
+Implement the lottery scheduler as discussed in class today. You may refer to Chapter9.pdf if required. The input is similar to Question 1, there is one additional column for tickets. The two command-line arguments are filename, the time slice and the seed (for random numbers). Think of an appropriate data structure to implement your scheduler. Your program determines the schedule of the given jobs and prints as below. Initialize the random number generator using the seed. 
+
+srand (seed);
+
+./a.out lottery.txt 5 123
+
+Output:
+1. Print the random numbers generated in the first line.
+2. Print the schedule in the second line.
+3. Print the share of all the jobs.
+
+========================================================================================================================================
+
+Usual submission instructions.
+-First, get your code evaluated by a TA, then submit q1.c and q2.c (zipped inside a folder).
+-Make a folder: GroupXY_Roll_numbers, compress (.zip), upload to hello [only 1 submission per group]
+
+

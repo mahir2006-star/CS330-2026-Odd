@@ -1,0 +1,17 @@
+Assignment 4
+Marks: 10 + 20
+
+p1.c
+1. Write a multithreaded program that generates the Fibonacci sequence. 
+Input (via command line): (1) The number of Fibonacci numbers (2) Number of threads
+For the above code, measure the execution time varying number of threads from 1 to N worker threads [i.e. the second argument is N].
+The parent thread must output the sequence and the time in this case (2N lines of output).
+
+p2.c
+3. Parallel sort using threads. You are free to implement any sorting algorithm. 
+A parent process reads the file content into an array (not multiple different arrays). It distributes the lines to the specified number of threads. The threads sort the numbers. The parent thread writes the sorted numbers to a file (one line).
+Input: Filename with unknown number of lines (containing integers in unsorted order) and number of threads
+Output: File with sorted numbers (all numbers sorted in a line).
+Report the efficiency to the TA (for number of threads = 4, 8)
+
+Other test cases will be provided later.

@@ -1,0 +1,54 @@
+Assignment 2
+August 25, 2026
+Total: 10 marks + 10 marks (bonus)
+Time: 1 hour
+
+Correct, simple, neat, well-documented code will be awarded full marks. 
+You must use system calls introduced during lectures/labs only.
+Penalty of -5 if you are found talking to your neighboring group.
+
+//If you need practice with command-line arguments, please run pipe_argv.c (takes two integer arguments).
+
+Implement FCFS in the following way. Take as input the number of processes, followed by the arrival and burst times of each process (job). For every job, the parent must fork a child process when it is time to schedule the child and the child process will sleep for its burst time (to emulate the running process). Note here, the sleep only mimics the running time of the child process. Therefore, if there are n processes, there will be n child processes forked eventually by the parent. If there is no job to schedule, the parent process sleeps (to emulate idle CPU). 
+
+You have to print the lines as shown below. Child running the process i should print "Process i running" before going to sleep.
+Parent prints the line "CPU idle for X" (whenever the CPU is idle, i.e. new job is not there).
+
+Ensure appropriate error handling in your code.
+Note: The order of the lines should be strictly as shown in the below examples.
+
+For example, below is the output of ./a.out 2 1 1 1 2
+
+Total number of processes: 2
+Process 1 Arrival Time: 1 Burst Time: 1
+Process 2 Arrival Time: 1 Burst Time: 2
+
+CPU idle for 1
+Process 0 running
+Process 1 running
+
+./a.out 4 0 2 2 2 5 1 6 2
+Total number of processes: 4
+Process 1 Arrival Time: 0 Burst Time: 2
+Process 2 Arrival Time: 2 Burst Time: 2
+Process 3 Arrival Time: 5 Burst Time: 1
+Process 4 Arrival Time: 6 Burst Time: 2
+
+Process 0 running
+Process 1 running
+CPU idle for 1
+Process 2 running
+Process 3 running
+
+
+Bonus task: Calculate and print the turnaround times of each job and wait times of each job.
+
+Process 1 TA: AB WaitTime: CD
+....
+
+========================================================================================================================================
+First, get your code evaluated by a TA, then submit.
+
+Usual submission instructions.
+Make a folder: GroupXY_Roll_numbers, compress (.zip), upload to hello [only 1 submission per group]
+

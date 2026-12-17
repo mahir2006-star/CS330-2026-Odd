@@ -1,0 +1,11 @@
+1a) The top program provides a dynamic realtime view of a running system . It displays system details like date-time , number of users , number of tasks running and their status alongside information of processes and threads such as cpu utilization, memory utilization,etc of processes currently being managed by the kernel .
+Process ID :- 2222420
+1b) Process ID :- 2229650
+CPU Utilization :- 76.4%  
+Memory Utilization :- 0%
+
+2) I am able to see the process in the output of the top command . 
+No we cant see process on output of top command once the "Press Enter Key to exit." appears on our terminal .
+I use top -p [pid] to verify the existence of the process . The state of the process is sleeping . 
+
+3) The code is not logically correct as it reads only the first 16 bytes of data from the file . The file may have more number of bytes hence we need to wrap the logic in a while loop and close the loop when number of bytes read is lesser than the block size . 

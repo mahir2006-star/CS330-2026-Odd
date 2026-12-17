@@ -1,0 +1,21 @@
+i (for insert mode) -- to start typing
+
+Esc
+o for enter a new line
+dd for delete a line
+p for paste the deleted line
+
+Esc + :w for saving the file 
+Esc + :wq for saving the file and quit
+  
+Read more (man vi)
+
+ Hello: pid 58876
+Hello: pid 431269
+Hello: pid 431646
+Hello: pid 432239
+Hello: pid 432353
+Hello: pid 24882
+Hello: pid 25091
+Hello: pid 25208
+Hello: pid 25448

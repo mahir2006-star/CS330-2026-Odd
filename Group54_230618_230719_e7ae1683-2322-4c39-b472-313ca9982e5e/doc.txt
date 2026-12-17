@@ -1,0 +1,91 @@
+getmem.c
+
+#include "types.h"
+#include "stat.h"
+#include "user.h"
+int main(int argc,char *argv[]){
+	//1 ->stdout
+	printf(1,"%d\n",memory());
+    char *arr=malloc(sizeof(char)*20);
+    printf(1,"%p\n",arr);
+    int arrs[10];
+    for(int i=0;i<10;i++){
+        int rc=fork();
+        if(rc==0) {
+            while(1);
+        }else{
+            arrs[i]=rc;
+        }
+    }
+    printf(1,"%d\n",childmemory());
+    for(int i=0;i<10;i++) {kill(arrs[i]);}
+    for(int i=0;i<10;i++) {wait();}
+    free(arr);
+	//Properly terminate
+	exit();
+}
+
+
+in proc.c added
+
+int childmemory(void){
+  struct proc *curproc = myproc();
+  int total=0;
+  struct proc *p;
+    acquire(&ptable.lock);
+    for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
+      if(p->parent != curproc)
+        continue;
+      total+=p->sz;
+      //cprintf("%d\n",p->sz);
+    }
+    release(&ptable.lock);
+    return total;
+}
+
+in defs.h added
+
+int childmemory(void);
+
+in syscall.c added 
+[SYS_memory]  sys_memory,
+[SYS_childmemory] sys_childmemory
+
+in static int (*syscalls[])(void)
+
+
+DEFINED extern int sys_memory(void);
+extern int sys_childmemory(void); in syscall.c
+
+in syscall.h added
+
+#define SYS_memory 23
+#define SYS_childmemory 24
+
+in user.h added
+
+int memory(void);
+int childmemory(void);
+
+in usys.S added
+
+SYSCALL(memory)
+SYSCALL(childmemory)
+
+in sysproc.c added
+
+int sys_memory(void){
+  return (int)myproc()->sz;
+}
+
+int sys_childmemory(void){
+  return childmemory();
+}
+
+in umalloc.c added
+
+nbytes*=2; at start of malloc function
+
+in makefile added
+
+getmem.c in extra and _getmem\ in UPROGS

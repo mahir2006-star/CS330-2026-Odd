@@ -1,0 +1,27 @@
+Revision
+---------
+Complete what was done in class yesterday - write a simple user space code in xv6
+
+Practice Lab
+------------
+
+5+10 marks
+
+Q1.
+Implement a new system call in xv6: year()
+
+Study the following codes and add your system call (similar to existing ones such as fork)
+syscall.h
+syscall.c
+sysproc.c [Implement the year() system call]
+usys.S
+
+User space code to call your system call "year": getyear.c 
+Makefile
+
+make
+make qemu
+
+Q2.
+Implement a new system call getppid() and write a user space code to call this system call
+

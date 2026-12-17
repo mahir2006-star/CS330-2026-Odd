@@ -1,0 +1,86 @@
+Practice Test 1 (15 marks)
+04-08-2026
+
+=================================================================================================
+- Go to the directory where you downloaded Aug4
+	E.g. cd /home/cseuser/cs330 (assuming here is your directory where you have Aug4 directory)
+- rename your Aug4 directory to GroupRoll1_GroupRoll2_Aug4 using the below command
+	$ mv Aug4 GroupRoll1_GroupRoll2_Aug4
+=================================================================================================
+
+Write your answers (brief, to the point) in answers.txt file
+=================================================================================================
+
+Problem 1: 5 marks 
+
+(a) 
+Open terminal
+$ vi 1.cpu-print.c
+
+// Notes on vi may be found in vi.txt (Homework: practice using vi editor)
+
+Complete Task 1
+
+Compile cpu-print.c
+Execute
+
+Open another terminal
+$ top
+What does top show? <Read man top>
+
+Find the process ID of cpu-print process
+
+(b)
+Open terminal
+$ vi 2.cpu-print-pid.c
+Read the additional code
+
+Compile and run the above code
+
+Open another terminal
+$ top
+Find the process ID of your process (2.cpu-print-pid)
+
+What is the CPU utilization and memory utilization of your process?
+
+Wait till the above code execution completes and match the process ID as printed by your code.
+
+Press q to exit the top output screen
+
+=================================================================================================
+
+Problem 2: 5 marks
+
+Run memory.c 
+Study the code and understand what is it doing.
+
+Complete the tasks
+
+Use top command to check whether you are able to see the process in the output of top command.
+Once the "Press Enter Key to exit." appears on your terminal, do you still see the process in the output of top command? If not, what command will you use to check the existence of the process? What is the state of the process?
+
+=================================================================================================
+
+Problem 3: 5 marks
+
+Compile and execute disk.c 
+
+Study the code and understand it. 
+The intention of the above code is to read a file
+Is the code logically correct?
+If not, fix the code.
+
+Run the corrected code.
+
+=================================================================================================
+
+Once done:
+
+1. Show the TA (anyone)
+2. Mark your attendance
+3. Submit one tar.gz file (compressed directory), instructions below
+
+- Open terminal
+- tar -czf GroupRoll1_GroupRoll2.tar.gz GroupRoll1_GroupRoll2_Aug4 (should be issued from one level higher)
+- Upload GroupRoll1_GroupRoll2.tar.gz to hello.iitk.ac.in Aug4_PracticeLab1 (only one submission per group)
+

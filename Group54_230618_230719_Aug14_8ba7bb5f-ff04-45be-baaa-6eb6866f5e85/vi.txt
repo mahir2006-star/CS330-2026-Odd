@@ -1,0 +1,11 @@
+i (for insert mode) -- to start typing
+
+Esc
+o for enter a new line
+dd for delete a line
+p for paste the deleted line
+
+Esc + :w for saving the file 
+Esc + :wq for saving the file and quit
+  
+Read more (man vi)

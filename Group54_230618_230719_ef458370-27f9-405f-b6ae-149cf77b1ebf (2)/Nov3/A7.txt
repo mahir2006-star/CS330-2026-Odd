@@ -1,0 +1,53 @@
+Assignment 7
+------------
+
+November 3, 2026
+Marks: 15
+
+Time: 1 hour
+
+--------------------------------------------------------------------------------------------------------------------------
+
+P1.
+Function 1
+Generate two random matrices using the given dimensions ROWSxCOLS and COLSXCOLS2, using seed1 for matrix1 and seed2 for matrix2, and within range1 to range2 (both inclusive).
+
+Write these matrices to files mat1 and mat2
+
+Function 2
+Read mat1 and mat2
+a. compute sum of mat1 elements and output
+b. compute sum of mat2 elements and output
+
+c. Write the product matrix (filename matmul) in a human-readable file (e.g. using fprintf (... %d",...));
+d. Write the product matrix (filename matmulb) in a binary format (e.g. using fwrite(..., sizeof(int), ...));
+Note the example below, there is a space between two elements and a "\n" after every row
+
+e. compute sum of elements of the product matrix (mat1 X mat2) and output
+
+Input argument order: ROWS COLS COLS2 seed1 seed2 range1 range2
+
+Example:
+
+P1
+./p1 3 3 3 11 12 10 20
+
+sum1=139
+sum2=134
+sum3=11739
+
+matmul content:
+686 727 680
+762 749 655
+638 690 614
+
+P2.
+Open product matrix. 
+
+Read random <number> elements, generate these <number> elements using <seed>.
+./p1 seed number
+
+Output time for <number> random reads
+Output time for 0 to <number> element sequential reads
+
+

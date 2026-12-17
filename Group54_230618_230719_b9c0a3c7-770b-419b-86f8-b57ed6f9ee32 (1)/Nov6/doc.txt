@@ -1,0 +1,82 @@
+Q1 . getyear 
+
+Makefile
+
+appended _getyear to UPROG on line 184
+On line 255 in extra added getyear.c
+
+getyear.c
+
+#include "types.h"
+#include "stat.h"
+#include "user.h"
+int main(int argc,char *argv[]){
+	//1 ->stdout
+	printf(1,"%d\n",get_year());
+	//Properly terminate
+	exit();
+}
+
+defined int get_year(void) in defs.h at line 109
+
+defined [SYS_get_year]    sys_year, in syscall.c at line 131
+
+#define SYS_get_year 22 in syscall.h at line 23
+
+defined int get_year(void) in user.h at line 26
+
+defined SYSCALL(get_year) in usys.S at line 32
+
+defined extern int sys_year(void); in syscall.c at line 106
+
+sysproc.c 
+
+int sys_year(){
+    struct rtcdate r;
+    cmostime(&r);
+    return r.year;
+}
+
+
+Q2. getppid 
+
+defined int  get_ppid(void); in defs.h at line 110
+
+getppid.c 
+
+#include "types.h"
+#include "stat.h"
+#include "user.h"
+int main(int argc,char *argv[]){
+	//1 ->stdout
+    printf(1,"Process's pid : %d\n",getpid());
+    int rc=fork();
+    if(rc==0){
+        printf(1,"From Child : Parent's pid : %d\n",get_ppid());
+    }
+    if(rc!=0) wait();
+	//Properly terminate
+	exit();
+}
+
+Makefile
+
+Added _getppid\ at line 185 in Makefile
+Added  getppid.c\ at line 255 in Makefile
+
+added #define SYS_get_ppid 23 on line 24 syscall.h
+
+sysproc.c
+
+int sys_getppid(){
+  return myproc()->parent->pid;
+}
+
+defined int get_ppid(void); on line 27 in user.h
+
+defined SYSCALL(get_ppid) on line 33 in usys.S
+
+on line 107 defined extern int sys_getppid(void); in syscall.c 
+
+defined [SYS_get_ppid] sys_getppid on line 132
+

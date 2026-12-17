@@ -1,0 +1,24 @@
+Assignment 1
+August 21, 2026
+Total: 30 marks
+Time: 1.5 hours
+
+Correct, simple, neat, well-documented code will be awarded full marks. 
+You must use system calls introduced during lectures/labs only.
+Penalty of -5 if you are found talking to your neighboring group.
+
+Write a program “q1.c” that executes a simple Linux command, for example, sleep 10. Your program should take the Linux shell command as command-line arguments: the name of the command and the arguments to the command. You may use fork and execvp only. The parent process must wait for the child to finish, reap it, and print a message that the command has executed successfully (design your own statement for this). Your program must throw an error if it is given an incorrect number of arguments. Note that the arguments may be anything to your program. (7 marks)
+E.g. ./a.out ls [should list the current directory]
+
+Write a program “q2.c” that executes two Linux commands. You must only use the fork and execvp system calls. The child(ren) should print “I am child”, followed by its PID. The parent must print “I am parent”, followed by its PID. The parent must also reap the terminated child status before exiting. Try to ensure that the parent always prints after the child by a suitable use of the wait system call. Your program must throw an error if it is given an incorrect number of arguments. Note that the arguments may be anything to your program. (8 marks)
+E.g. ./a.out 1 1 ls ls [should list the current directory twice]
+E.g. ./a.out 2 2 ls filename ls filename [should list the specified directory twice]
+E.g. ./a.out 2 2 sleep 10 sleep 10 [should sleep 20s]
+
+Write a program “q3.c” to emulate the shell command “cat file | grep string | wc -l”. The parent must fork two child processes to do this. Your program should take as input the filename and the search string. You may only use the fork, execvp and pipe system calls (primary) only. The parent must exit only after its children are terminated. The output should be a number (just as you get on the terminal). (15 marks)
+E.g. ./a.out example peacock should give just like the shell command “cat example | grep peacock | wc -l” and should give an output of 3. (15 marks)
+
+
+Usual submission instructions.
+Make a folder: GroupXY_Roll_numbers, compress (.zip), upload to hello [only 1 submission per group]
+

@@ -1,0 +1,36 @@
+Revision
+--------
+
+1. fork_tree.c
+read, understand, compile, execute, modify, ....
+run multiple times
+
+2. exec_wc.c
+read, understand, compile, execute, modify, ....
+
+Practice Lab 3
+--------------
+1. fork_tree.c
+Complete TASK
+
+2. Edit exec_wc.c
+Count the number of words in your fork_tree.c code 
+man wc (study wc)
+
+3. Write a code to use exec to run fork_tree (executable of fork_tree.c)
+You may copy exec_wc.c and edit (cp exec_wc.c exec_fork.c)
+
+4. cp exec_wc.c exec_twochildren.c
+exec_twochildren.c -> parent forks two children: the first child performs word count of fork_tree.c, the other child performs character count of fork_tree.c.
+
+Submit
+------
+
+Upload GroupXY_Roll1_Roll2.zip (mention only one if one is absent) to hello.iitk.ac.in
+
+Revision
+--------
+
+1. Change fork_for.c (from your pl2.c) to use only if-else (not for loop) in order to do the same task.
+2. disk.c --> change fread to read (use man pages)
+

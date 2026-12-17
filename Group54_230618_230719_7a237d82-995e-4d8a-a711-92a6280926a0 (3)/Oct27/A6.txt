@@ -1,0 +1,98 @@
+Assignment 6
+October 27, 2026
+Marks: 20
+Time: 1.5 hours
+
+Solve the dining philosopher's problem using semaphores only and the below algorithm.
+
+Each philosopher is represented by a thread. A philosopher may be hungry OR eating OR thinking. She can only eat if she
+ is able to acquire both forks, otherwise she waits (does not acquire any fork). The act of trying to acquiring forks is
+  represented by changing the state from thinking to hungry. The act of eating is represented by changing the state from 
+  hungry TO eating. The act of releasing forks is represented by changing the state from eating TO thinking. The act of 
+
+philosopher i code
+
+For the specified number of times for ith philosopher
+
+ 	think(i, t);	// thinks for the given amount of time t i.e. sleep(t)
+        get_forks(i);
+        eat(i);		// eats for 2 time units i.e. sleep (2)
+        put_forks(i);
+
+variables:
+
+state[i] = hungry OR eating OR thinking
+semaphore[i] associated with each philosopher (datatype: sem_t)
+
+get_forks(i)
+// ...
+// change state to hungry
+// test (i)
+// blocks if test fails
+// ...
+
+put_forks(i)
+// change state to thinking
+// what else should go here?
+
+test(i)
+// checks whether ith philosopher can eat (i.e. she is hungry, and she is able to acquire both forks which implies that her left and right
+ neighbours are not eating)
+// if yes, then change the state to eating (this implies both forks are taken)
+
+Think where to use sem_wait and sem_post and do you need any other semaphore?
+Example code to initialize a semaphore to 0: sem_init(&semaphore, 0, 0);
+Example code to wait using a semaphore: sem_wait(&s); sem_post(&s);
+
+Note: you should not use 
+- any variables corresponding to the chopsticks (e.g. left_chopstick or right_chopstick)
+- any locks directly (i.e. pthread_mutex_lock/trylock/unlock)
+
+Input:
+
+The code takes as input a file containing the below information.
+input file has n+1 lines
+first line is the number of philosophers
+line numbers 2 to n+1 has information about the amount of time that philosopher i thinks for before eating. 
+Therefore if a line has 2 entries x and y, it means that the corresponding philosopher eats twice, once after 
+thinking for x time units and once after thinking for y time units.
+
+Assumptions:
+
+- Each philosopher eats for a maximum of 10 times (i.e. a line may have a maximum of 10 entries)
+- Every philosopher eats for 2 time units (for all test cases).
+- There are a maximum of 10 philosophers
+- There are a minimum of 2 philosophers
+
+==================================================================================
+
+Input example:
+2
+5 5
+2 2 2
+
+Analysis of the above example:
+
+2 philosophers, 2 chopsticks
+Ideal solution: (T implies thinking for 1 time unit, E implies eating for 1 time unit -- this is only for illustration)
+
+1: T T T T T E E T T T T T - E E
+2: T T E E T T - E E T T E E
+
+An example output (note the output order may be slightly different in your case but all the below lines must appear, there is some partial ordering among the lines which cannot be different for a correct output)
+
+Philosopher 1 is thinking
+Philosopher 2 is thinking
+Philosopher 2 is eating
+Philosopher 2 is thinking
+Philosopher 1 is eating
+Philosopher 2 is eating
+Philosopher 1 is thinking
+Philosopher 2 is thinking
+Philosopher 2 is eating
+Philosopher 2 is done
+Philosopher 1 is eating
+Philosopher 1 is done
+
+=================================
+
